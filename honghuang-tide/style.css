@@ -1,0 +1,46 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b0f14;color:#eef0e6;font:600 16px/1.35 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#game{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+#hud{position:fixed;top:max(8px,env(safe-area-inset-top));left:10px;right:64px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:5}
+#hud[hidden]{display:none}
+#hud-left{display:flex;gap:10px;align-items:center;min-width:0}
+#lvl{background:#1a222bcc;border:1px solid #c9a227;color:#f3d27a;border-radius:10px;padding:6px 10px;font-size:15px;white-space:nowrap}
+#bars{width:min(38vw,340px)}
+.bar{position:relative;height:14px;border-radius:7px;background:#000a;overflow:hidden;border:1px solid #ffffff2a}
+.bar.hp{height:16px;margin-bottom:4px}
+.bar.xp{height:8px}
+#hpfill{height:100%;width:100%;background:linear-gradient(90deg,#b3202c,#e2483a);transition:width .15s}
+#xpfill{height:100%;width:0%;background:linear-gradient(90deg,#1f8a70,#57e6c9);transition:width .15s}
+#hptext{position:absolute;inset:0;text-align:center;font-size:11px;line-height:16px;color:#fff;text-shadow:0 1px 2px #000}
+#hud-right{text-align:right;color:#f3ead2;text-shadow:0 2px 6px #000}
+#timer{font-size:22px;font-weight:800;letter-spacing:.04em}
+#kills{font-size:13px;color:#cdbf9d}
+#bossbar{position:fixed;top:64px;left:50%;transform:translateX(-50%);width:min(72vw,560px);z-index:5;pointer-events:none;text-align:center}
+#bossbar[hidden]{display:none}
+#bossname{color:#ffb3a0;font-size:14px;letter-spacing:.3em;text-shadow:0 2px 6px #000;margin-bottom:3px}
+.bar.boss{height:12px}
+#bossfill{height:100%;width:100%;background:linear-gradient(90deg,#7a1408,#e2483a,#f3d27a);transition:width .12s}
+#mute{position:fixed;top:max(8px,env(safe-area-inset-top));right:10px;width:40px;height:40px;border:1px solid #ffffff2a;border-radius:50%;background:#0007;color:inherit;font-size:18px;z-index:9;cursor:pointer}
+#card{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,430px);max-height:92vh;overflow:auto;padding:26px 24px;border-radius:18px;background:#12181fee;border:1px solid #c9a22755;text-align:center;box-shadow:0 18px 50px #000c;z-index:8}
+#card[hidden]{display:none}
+#card h1{margin:0 0 10px;font-size:clamp(26px,5vh,38px);color:#f3d27a;letter-spacing:.06em;text-shadow:0 0 22px #c9a22744}
+#card p{margin:0 0 18px;color:#cfd4c9;font-weight:500;font-size:14.5px;line-height:1.65;white-space:pre-line}
+#start{min-width:190px;min-height:54px;border:0;border-radius:999px;background:linear-gradient(180deg,#d8443a,#a11f16);color:#fff8ea;font:800 19px/1 inherit;letter-spacing:.14em;cursor:pointer;box-shadow:0 6px 24px #a11f1666;animation:pulse 1.2s ease-in-out infinite}
+#start:hover{filter:brightness(1.12)}
+@keyframes pulse{50%{transform:scale(1.045)}}
+#choices{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(94vw,760px);padding:20px;border-radius:18px;background:#10151bdd;border:1px solid #c9a22766;text-align:center;z-index:8;box-shadow:0 18px 50px #000c}
+#choices[hidden]{display:none}
+#choices h2{margin:0 0 14px;color:#f3d27a;font-size:21px;letter-spacing:.18em}
+#choice-row{display:flex;gap:12px;justify-content:center}
+.choice{flex:1 1 0;max-width:230px;min-height:158px;padding:14px 12px;border-radius:14px;border:1px solid #c9a22755;background:#1a222b;color:#eef0e6;cursor:pointer;text-align:center;font:inherit}
+.choice:hover{border-color:#f3d27a;background:#232f3d;transform:translateY(-2px)}
+.choice .deity{color:#e8b34a;font-size:13px;letter-spacing:.22em}
+.choice .bname{font-size:19px;font-weight:800;margin:6px 0 4px;color:#fff}
+.choice .stack{font-size:12px;color:#57e6c9;min-height:16px}
+.choice .desc{font-size:13px;color:#b9c2b2;font-weight:500;line-height:1.55;margin-top:6px}
+#choice-tip{margin:12px 0 0;color:#8b958a;font-size:12.5px;font-weight:500}
+#joy{position:fixed;width:110px;height:110px;border-radius:50%;background:#ffffff14;border:1.5px solid #ffffff30;z-index:6;pointer-events:none;transform:translate(-50%,-50%)}
+#joy[hidden]{display:none}
+#joy-knob{position:absolute;left:50%;top:50%;width:48px;height:48px;border-radius:50%;background:#ffffff2e;border:1.5px solid #ffffff55;transform:translate(-50%,-50%)}
+@media (max-width:560px){#choice-row{flex-direction:column;align-items:stretch}.choice{max-width:none;min-height:0}}
+@media (prefers-reduced-motion:reduce){#start{animation:none}}
